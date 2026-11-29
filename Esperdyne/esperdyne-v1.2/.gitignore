@@ -1,0 +1,9 @@
+build/
+__pycache__/
+.DS_Store
+*.pyc
+*.bak
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.tex

@@ -1,271 +1,129 @@
-# **ESPERDYNE — Ring Buffer & Dual-Channel Heterodyne (v1.1)**
+# ESPERDYNE
 
-A pocketable, real-time heterodyne bat-call listener and “tap-to-save” field recorder built on ESP32-S3.
+**Published paper:** [ESPERDYNE: A Dual-Band Heterodyne Monitor and Ultrasound Recorder for Bioacoustic Field Surveys](https://doi.org/10.1111/2041-210x.70241).
 
-![](../img/oshwa_esperdyne.png)
+**A portable ultrasound listener and full-spectrum field recorder for bioacoustics.**
 
-**Licence:** See License file • **Author:** Ravi Umadi • **Date:** August 2025
-
-## **What is ESPERDYNE?**
-
-ESPERDYNE is a high-fidelity, open-hardware/open-code bat detector for fieldwork and education. It provides **dual-channel heterodyne monitoring at 192 kHz**, an **on-device 5 s ring buffer in PSRAM**, and a **single-tap recording** to microSD in WAV format. It’s designed for reliability in the field and accessibility in budget-limited contexts.
-
----
-
-## **Associated Peer-reviewed Publication**
-
-Umadi, Ravi. ‘ESPERDYNE: A Dual-Band Heterodyne Monitor and Ultrasound Recorder for Bioacoustic Field Surveys’. *Methods in Ecology and Evolution* 17, no. 3 (2026): 768–77. https://doi.org/10.1111/2041-210x.70241.
-
-
+ESPERDYNE lets you listen to ultrasonic activity through headphones and save short recordings for later analysis. Built around an ESP32-S3, it combines two microphone inputs, independently adjustable heterodyne tuning, a rotary control, an OLED display and microSD storage. V1.2 also turns the instrument into a USB microphone, speaker or audio interface.
 
 <p align="center">
-  <img src="../img/esperdyne.jpg" alt="ESPERDYNE Device" width="500"/>
-  <br/>
-  <em><strong>Figure:</strong>  The ESPERDYNE dual-channel heterodyne bat detector and recorder.</em>
+  <img src="../img/oshwa_esperdyne.png" alt="OSHWA certified open-source hardware — certification DE000166" width="420">
 </p>
-
-## **Key features**
-
-- **Dual I²S**: I2S0 input @ 192 kHz, I2S1 output @ 192 kHz.
-- **Stereo heterodyne** with **independent carrier frequencies** per channel.
-- **Tap-to-save**: write the last 5 s from the ring buffer to **REC###.WAV**.
-- **OLED UI (128×32)**: file index, F/V mode, per-channel kHz, gain %, and MIX/ST status.
-- **Rotary encoder UX**: fast frequency steps (default 5 kHz) or volume control.
-- **Mixing toggle**: mono mix (MX) or true stereo (ST).
-- **File index scan on boot**: avoids overwriting existing files.
-- **SdFat** high-speed SPI writes.
-- Runs on **ESP32-S3 with 8 MB PSRAM** and **16 MB flash**.
-
-
-
-## **Hardware**
-
-- **MCU:** ESP32-S3 (with PSRAM enabled)
-- **Display:** SSD1306 128×32 (I²C)
-- **Storage:** microSD over SPI (SdFat)
-- **Audio in:** I²S ADC/codec front-end (your hardware) → ESP32-S3 I2S0
-- **Audio out:** I²S DAC/amp front-end → ESP32-S3 I2S1
 
 <p align="center">
-  <img src="../img/esperdyne_components.jpeg" alt="ESPERDYNE Components" width="500"/>
-  <br/>
-  <em>
-    <strong>Figure:</strong> The components used in building the ESPERDYNE.<br><br>
-    <strong>1.</strong> 128×32 OLED Display, 
-    <strong>2.</strong> Perforated PCB, 
-    <strong>3.</strong> Tactile push buttons (for control), 
-    <strong>4.</strong> Power On/Off Switch, 
-    <strong>5.</strong> microSD card, 
-    <strong>6.</strong> SD Card Module, 
-    <strong>7.</strong> Knowles MEMS Microphones with leads (I²S ADC input), 
-    <strong>8.</strong> WM8782 I²S ADC, 
-    <strong>9.</strong> ESP32-S3 main controller board with USB-C and PSRAM, 
-    <strong>10.</strong> Rotary encoder with push-button, 
-    <strong>11.</strong> PCM5102A stereo DAC breakout board, 
-    <strong>12.</strong> Set of brass hexnuts and screws for mounting, 
-    <strong>13.</strong> LiPo battery (1000 mAh), 
-    <strong>14.</strong> Terminal block for battery input, 
-    <strong>15.</strong> LiPo battery charging module (with protection), 
-    <strong>16.</strong> USB-C port for battery charging connection.
-  </em>
+  <img src="../img/esperdyne.jpg" alt="ESPERDYNE ultrasound listener and recorder" width="500">
 </p>
 
+## Listen, record and connect
 
-### **Pinout (defaults in this sketch)**
+- **Listen to ultrasound.** Heterodyne monitoring shifts a selected ultrasonic frequency range into the audible range. Tune the two inputs independently and listen in stereo or as a mixed signal.
+- **Save a recent event.** A five-second buffer retains the original stereo microphone signal. Press RECORD to save it as a 192 kHz, 16-bit WAV file on microSD. The recording preserves the input before the headphone listening effect.
+- **Monitor audible sound.** V1.2 adds mixed and stereo pass-through modes, alongside heterodyne listening.
+- **Use USB audio.** V1.2 can send microphone audio to a host, play host audio through the DAC, or do both simultaneously. Live meters show input and playback activity, and the rotary knob controls local playback volume.
 
-Check your dev kit manufacturer's PINOUT diagram for the appropriate pins for different communication protocols and GPIO operations.
+## Choose a firmware version
 
-**Buttons & Encoder**
+**V1.2 archived release:** [Zenodo V1.2 archive](https://doi.org/10.5281/zenodo.24649023).
 
-- RECORD_BUTTON_PIN — **7** (tap to save)
-- CH2_HET_BUTTON_PIN — **1** (hold to edit Ch2 frequency)
-- OLED_TOGGLE_PIN — **3** (hold 0.5 s to toggle OLED)
-- MIX_TOGGLE_PIN — **2** (hold 0.5 s to toggle mix/stereo)
-- ENCODER_A_PIN — **6**, ENCODER_B_PIN — **5**, ENCODER_SW_PIN — **4**
+| Feature | [V1.1](esperdyne-v1.1/README.md) | [V1.2](esperdyne-v1.2/README.md) |
+|---|---|---|
+| Purpose | Original firmware associated with the publication | Extended listening, display and USB functionality |
+| Heterodyne listening | Mixed or stereo, independent tuning | MX-HT and ST-HT, independent tuning |
+| Pass-through listening | — | MX-PT and ST-PT |
+| Standalone recording | Five-second stereo WAV at 192 kHz, 16-bit | Five-second stereo WAV at 192 kHz, 16-bit |
+| USB audio | — | Microphone, speaker or full duplex; profile selected before flashing |
+| Live level indicators | — | Solid microphone bars; dotted USB playback bars |
+| USB playback volume | — | Independent local control in 5% steps |
 
+Choose **V1.1** when reproducing the instrument described in the publication. Choose **V1.2** for USB audio, pass-through listening and live level indicators. Each version has its own firmware, licence and user guide:
 
+- **[V1.1 setup and user guide](esperdyne-v1.1/README.md)** — original controls, wiring, dependencies and recording operation.
+- **[V1.2 setup and user guide](esperdyne-v1.2/README.md)** — startup selection, listening modes, USB configuration, level meters and build instructions.
 
-**OLED (SSD1306, I²C)**
+[**V1.2 one-page operating guide (PDF)**](esperdyne-v1.2/docs/ESPERDYNE-V1.2-Quick-Reference.pdf) — annotated controls, listening modes, USB startup and level indicators.
 
-- SDA — ESP32 default (GPIO **8** or **21**)
-- SCL — ESP32 default (GPIO **9** or **22**)
-- I²C addr: **0x3C**
+## USB audio in V1.2
 
+Connect the native USB port to an audio host. Hold the rotary button during reset, then release it at the on-screen prompt to enter USB mode. Starting with the knob released selects normal standalone operation by default. For USB-first builds, set `ESPERDYNE_DEFAULT_USB=1` before flashing: power-on then starts USB directly, and holding the knob selects normal mode after release. See [startup configuration](esperdyne-v1.2/README.md#choose-the-default-startup-mode).
 
+| Sample rate and layout | Microphone only | Speaker only | Full duplex |
+|---|:---:|:---:|:---:|
+| 48 kHz stereo | ✓ | ✓ | ✓ |
+| 96 kHz stereo | ✓ | ✓ | ✓ |
+| 192 kHz mono | ✓ | ✓ | ✓ |
+| 192 kHz stereo | ✓ | ✓ | — |
 
-**microSD (SPI)**
+All profiles use 16-bit samples. The USB role and sample rate are selected in the firmware configuration before flashing; the rotary startup gesture selects normal or USB operation. The source defaults to 192 kHz mono full duplex.
 
-- SD_CS_PIN — **10**
+**Match the WM8782 hardware sample-rate setting to the selected capture rate.** Normal standalone operation always uses 192 kHz. Stereo 192 kHz microphone mode exposes audio without a USB serial port; its guide explains how to enter programming mode again.
 
-- SPI_MOSI — **11**
+For configuration details and platform coverage, see the [V1.2 USB guide](esperdyne-v1.2/README.md#usb-profiles) and [test results](esperdyne-v1.2/VALIDATION.md).
 
-- SPI_MISO — **13**
+## Use Esperdyne with Chirps on iPhone or iPad
 
-- SPI_SCK — **12**
+[**Chirps**](https://chirps.biosonix.io/) is Ravi Umadi’s iOS bioacoustics app for live spectrograms, waveform viewing, audio monitoring and WAV recording. With V1.2 in USB mode, Esperdyne supplies the microphone signal while Chirps provides the display and recording controls.
 
-- SPI clock (code): SD_SCK_MHZ(25)
+### Connect and select the input
 
-  
+1. **Choose a microphone or full-duplex firmware profile.** Microphone-only sends input to Chirps; full duplex also allows monitoring audio to return through Esperdyne’s DAC. Speaker-only does not provide microphone input. Set the WM8782 hardware rate to match the firmware.
+2. **Power Esperdyne and enter USB mode.** With the source-default startup setting, hold the rotary button during power-on/reset and release it when **RELEASE THE KNOB** appears. A USB-default build starts USB with the knob released.
+3. **Connect the native USB port** to the iPhone or iPad using a data-capable connection. USB-C devices use a USB data cable; Lightning devices require a compatible USB host adapter and sufficient power. Connect the hardware before starting the app’s stream.
+4. **Open Chirps and allow microphone access.** In **Settings → Input**, select the Esperdyne device. If it is absent, stop the stream and use the input refresh button. Select the input channel and a sample rate matching the firmware, such as **192 kHz** for a 192 kHz build.
+5. **Start the stream and confirm the rate.** Check Chirps’ information bar or **Settings → Diagnostics → Actual Sample Rate**. The running rate should match the Esperdyne profile; a preferred rate alone does not establish the active rate. Watch the spectrogram or waveform, then use **Record** to save audio on the iPhone or iPad.
 
-**I²S Input (I2S0)**
+Chirps currently captures **one selected input channel at a time**. With a stereo Esperdyne profile, select the desired microphone in Chirps’ Input Channel setting. Stop the stream before changing input configuration. See the [Chirps input and hardware guide](https://chirps.biosonix.io/docs/audio-input-hardware/) and [getting-started guide](https://chirps.biosonix.io/docs/getting-started/) for app controls.
 
-- BCK **39**, WS **41**, DI **40**, MCLK **42**
+### Listen through Esperdyne
 
-  
+For headphone monitoring through Esperdyne, use a **full-duplex** profile and connect headphones to its output. In Chirps, use **Automatic** output routing and confirm that iOS has selected Esperdyne as the active output. Enable **HET** to hear ultrasound through heterodyne monitoring, or **PT** for audible-range pass-through, and adjust the app’s monitor gain. Esperdyne’s rotary knob provides additional local playback attenuation; the solid bars show microphone input and the dotted bars show the returned playback signal. Output routing depends on the route exposed by iOS; see the [Chirps monitoring guide](https://chirps.biosonix.io/docs/monitoring/).
 
-**I²S Output (I2S1)**
+For **192 kHz input and headphone output together**, select **192 kHz mono duplex**. For stereo full duplex, use **96 or 48 kHz**. USB-mode monitoring is performed by Chirps: Esperdyne’s normal standalone HT/PT controls are not active in USB mode. Recordings made in Chirps are saved by the app, rather than by Esperdyne’s standalone SD-recording function.
 
-- BCK **15**, WS **17**, DO **16**
+## Example field recording
 
+A passing bat recorded with Esperdyne in Belgaum district, Karnataka. The figure shows channel 2 of the complete five-second, 192 kHz stereo recording, followed by waveforms and spectrograms of three 40 ms excerpts (A–C). The downward frequency sweeps reveal the ultrasonic calls in greater detail.
 
+![Bat recording from Belgaum district, Karnataka: full five-second spectrogram and three enlarged call waveforms and spectrograms](../img/esperdyne-bat-recording.png)
 
-> Adjust pins to suit your PCB; keep MCLK = SAMPLE_RATE * 256 for clean PLL/APLL operation.
+The spectrograms share a 40 dB relative colour scale; the waveforms retain their original amplitudes. No filtering or separate normalisation of individual calls has been applied. View the [full-resolution figure](../img/esperdyne-bat-recording.png).
 
+## Hardware
 
+The instrument uses an **ESP32-S3 with 8 MB PSRAM and 16 MB flash**, a **WM8782 stereo ADC**, a **PCM5102 DAC**, a **128×32 SSD1306 OLED**, a microSD card and rotary/button controls. A battery-powered enclosure supports portable use; the native USB connection provides audio-host connectivity with V1.2.
 
-### **Arduino IDE**
-
-- Board: **ESP32S3 Dev Module**
-- PSRAM: **Enabled**
-- Upload via USB CDC; set Serial @ **115200**.
-
-
-
-## **Using ESPERDYNE**
-
-### **OLED at a glance (128×32)**
-
-```
-kHz   Mode   %     #    kHz
-XX     F    YY     ##   XX
-[MX]   ESPERDYNE                       
-                     
-```
-
-- **F** = frequency edit mode (default), **V** = volume mode
-- \# = file index used for next save (REC###.WAV)
-- **MX** = mono mix, **ST** = stereo
-
-
-
-### **Controls**
-
-- **Encoder rotate**: change **frequency** (F) or **volume** (V).
-- **Encoder press**: toggle F ↔ V.
-- **Hold CH2 button**: knob edits **Ch2** frequency; otherwise edits **Ch1**.
-- **Tap RECORD**: save last **5 s** (stops I2S in, writes, restarts).
-- **Hold OLED** ~0.5 s: screen off/on (power save).
-- **Hold MIX** ~0.5 s: toggle **MX/ST**.
-
-
-
-### **Defaults**
-
-- SAMPLE_RATE = **192000**
-- FREQ_MIN..MAX = **10–85 kHz**, FREQ_STEP = **5 kHz**
-- outGain = **0.5** (0–1)
-- BUFFER_SECONDS = **5** → **3.84 MB** at 16-bit stereo
-
-
-
-## **File format**
-
-- **WAV**, 16-bit PCM, **stereo**, **192000 Hz**
-- Filenames auto-increment: REC000.WAV … REC999.WAV (no overwrite)
-- Stored via **SdFat** on microSD (SPI)
-
-## **Performance notes**
-
-- A 5 s stereo buffer at 192 kHz/16-bit is **3.84 MB** (stored in PSRAM).
-
-- The sketch **stops I2S input** during writes to avoid underruns; playback remains.
-
-- For reliable SD writes: use **SanDisk** cards, format FAT32, keep SPI ≤ 25 MHz, and keep SD traces short.
-
-  
-
-## **Customisation**
-
-- Change BUFFER_SECONDS, FREQ_STEP, limits, or SPI speed as needed.
-- Swap fonts by including a different Fonts/<name>.h (SSD1306 is tight on RAM/flash).
-- Re-map pins for your board; keep I2S clocks clean and avoid sharing noisy GPIOs with SD.
-
-
-
-## **Troubleshooting**
-
-- **Reboots when saving**
-
-  - Power droop: use a stable 5 V source; decouple SD and codec rails.
-  - PSRAM not enabled: ensure **BOARD_HAS_PSRAM** and PSRAM option = *Enabled*.
-  - SD too slow: lower SD_SCK_MHZ() to 16–20, try another card.
-  - ISR/DMA saturation: avoid heavy serial prints in the hot path.
-
-  
-
-- **No audio / distorted audio**
-
-  - Verify I2S pin mapping and clocking (fixed_mclk = SAMPLE_RATE*256, use_apll = true).
-  - Check input word alignment (I2S_COMM_FORMAT_I2S_MSB) and channel order (R/L).
-
-  
-
-- **OLED doesn’t show**
-
-  - Confirm I²C pins/addr (0x3C) and that you call display.begin(...).
-  - Some boards need Wire.begin(SDA,SCL) with explicit pins.
-
-
-
-## **Acknowledgements**
-
-Built as a derivative/companion tool to ongoing embedded ultrasonics work (e.g., BATSY4-Pro). Thanks to the open-source community (Espressif, Adafruit, billgreiman/SdFat) for superb libraries.
-
-## License
-
-### Hardware
-
-The hardware is licensed under the  
-**CERN Open Hardware Licence Version 2 – Strongly Reciprocal (CERN-OHL-S)**.
-
-### Software
-
-The firmware and software are licensed under the  
-**GNU General Public License v3.0 (GPL-3.0-only)**.
-
-### Documentation
-
-All documentation, including this README, build instructions, and figures, is licensed under the  
-**Creative Commons Attribution–ShareAlike 4.0 International (CC-BY-SA-4.0)**.
-
-## Disclaimer
-This code is provided *“as is”* without warranty. You are responsible for verifying functionality and ensuring safe and legal operation, especially in field or wildlife applications.
-
-<hr>
-<h2>☕ Support my open science projects</h2>
-
-
-<p>
-This project is developed and maintained independently as part of my open research work.
-If you find it useful and would like to support continued development, documentation,
-and free public releases, consider buying me a coffee.
-</p>
-<p>
-<a href="https://buymeacoffee.com/raviumadi"
-   target="_blank"
-   style="
-     display: inline-block;
-     padding: 10px 16px;
-     background-color: #FFDD00;
-     color: #000;
-     font-weight: 600;
-     border-radius: 6px;
-     text-decoration: none;
-     border: 1px solid #e6c800;
-   ">
-  ☕ Buy me a coffee
-</a>
+<p align="center">
+  <img src="../img/esperdyne_components.jpeg" alt="ESPERDYNE components, microphone inputs, ADC, DAC, controls and storage" width="500">
 </p>
 
-<p><em>All tools remain free for academic and research use.</em></p>
+Pin assignments, component identification and version-specific setup are documented in the [V1.1 guide](esperdyne-v1.1/README.md) and [V1.2 guide](esperdyne-v1.2/README.md). Use the instructions for the firmware you intend to install.
 
+## Getting started
+
+1. **Choose a version** and read its hardware and wiring instructions.
+2. **Install its dependencies** and select the documented ESP32-S3 board, flash and PSRAM settings. V1.2 requires the patched AudioTools library supplied in its `vendor/` folder.
+3. **Open the matching sketch** in Arduino IDE: [esperdyne-v1.1.ino](esperdyne-v1.1/esperdyne-v1.1.ino) or [esperdyne-v1.2.ino](esperdyne-v1.2/esperdyne-v1.2.ino). Keep each sketch filename matched to its containing folder. V1.2 also includes command-line build tools.
+4. **Set the ADC rate, flash and test** microphone input and headphone playback. Insert a microSD card for normal standalone operation; use the native USB connector for V1.2 USB audio.
+
+Standalone recording saves short buffered clips and pauses capture while writing to SD. Sampling rate alone does not establish calibrated microphone sensitivity or frequency response. See the [V1.2 test results](esperdyne-v1.2/VALIDATION.md) for measured checks and coverage limits.
+
+## Related resources
+
+- [**Esperdyne V1.2: USB functionality and practical applications**](https://biosonix.io/Esperdyne-V1-2-USB/) — a practical guide to USB setup, recording and playback experiments, microphone adaptations, Chirps and Spectra, with an operating manual and example recording.
+
+## Publication
+
+Umadi, Ravi. ‘ESPERDYNE: A Dual-Band Heterodyne Monitor and Ultrasound Recorder for Bioacoustic Field Surveys’. *Methods in Ecology and Evolution* 17, no. 3 (2026): 768–77. [doi:10.1111/2041-210x.70241](https://doi.org/10.1111/2041-210x.70241).
+
+V1.1 is the firmware associated with this publication and is archived separately in Zenodo. V1.2 extends the instrument with the features described above. Cite the publication when referring to the instrument, and identify the firmware version used in your work.
+
+## Author and licences
+
+Developed by **Ravi Umadi**. Hardware, software and documentation licences are listed in [LICENSE.md](LICENSE.md), with version-specific copies in each firmware folder. Third-party dependencies retain their own licences and attribution. V1.2 USB audio uses **Phil Schatzmann’s AudioTools**, including the supplied patches.
+
+**Licences:** V1.2 firmware/software uses `GPL-3.0-only`; documentation and figures use `CC-BY-SA-4.0`; hardware designs use `CERN-OHL-S`. See the licence file for each version and the notices accompanying third-party libraries.
+
+## Support this work
+
+ESPERDYNE is developed as part of independent open-science work. If you find it useful for research, teaching or fieldwork, you can support its continued development and documentation.
+
+[☕ Buy me a coffee](https://buymeacoffee.com/raviumadi)

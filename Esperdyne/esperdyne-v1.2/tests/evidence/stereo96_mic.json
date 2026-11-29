@@ -1,0 +1,99 @@
+{
+  "captured_duration_s": 10.021333333333333,
+  "captured_frames": 962048,
+  "control_events": [
+    {
+      "kind": "mute",
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "kind": "volume",
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "kind": "mute",
+      "status": 0,
+      "time_s": 3.000723958015442,
+      "value": 1
+    },
+    {
+      "kind": "mute",
+      "status": 0,
+      "time_s": 4.517606019973755,
+      "value": 0
+    },
+    {
+      "kind": "volume",
+      "status": 0,
+      "time_s": 6.014827013015747,
+      "value": -6
+    },
+    {
+      "kind": "volume",
+      "status": 0,
+      "time_s": 8.02350401878357,
+      "value": 0
+    }
+  ],
+  "device": "Esperdyne Mic 96k Stereo",
+  "input_channels": 2,
+  "output_channels": 0,
+  "output_queued_frames": 0,
+  "role": "mic",
+  "sample_rate": 96000,
+  "start_status": 0,
+  "observed_counters": {
+    "adc": [
+      7296768,
+      7680768,
+      8064768,
+      8448768,
+      8832768,
+      9216768,
+      9600768,
+      9984768,
+      10368768,
+      10752768,
+      11136768,
+      11520768,
+      11904768
+    ],
+    "dac": [
+      0
+    ],
+    "out_drop": [
+      0
+    ],
+    "under": [
+      0
+    ],
+    "adc_over": [
+      0
+    ],
+    "write_err": [
+      0
+    ],
+    "localvol": [
+      100
+    ]
+  },
+  "peaks": [
+    18,
+    18
+  ],
+  "mute_interval_peaks": [
+    0,
+    0
+  ],
+  "clipped_samples": 0,
+  "minus6db_gain_seen": true,
+  "headphone_left_right_user_confirmed": false,
+  "local_volume_user_confirmed": false,
+  "adc_native_rate": true,
+  "adc_mclk_hz": 24576000,
+  "image_sha256": "4179eeba49367e834b675c5a3312f070b8243b41ed89a00532a86d572bc14738"
+}

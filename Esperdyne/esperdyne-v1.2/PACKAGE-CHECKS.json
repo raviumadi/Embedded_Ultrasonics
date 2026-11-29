@@ -1,0 +1,140 @@
+{
+  "date": "2026-11-29",
+  "status": "Source and build verification passed",
+  "default_profile": "mono192 duplex",
+  "hardware_evidence_summaries": [
+    "mono192_mic",
+    "mono192_speaker",
+    "roof_sd",
+    "stereo192_mic",
+    "stereo192_speaker",
+    "stereo48_duplex",
+    "stereo48_mic",
+    "stereo48_speaker",
+    "stereo96_duplex",
+    "stereo96_mic",
+    "stereo96_speaker",
+    "ipad_chirps_stereo96_duplex"
+  ],
+  "upstream_audio_tools_commit": "c0d50d9206ceca80d2ac3f6c3d0a63c71a3fe508",
+  "source_regression_suites_passed": [
+    "boot_52_cases_both_defaults",
+    "encoder_worker",
+    "listening_dsp_ui",
+    "normal_meters",
+    "usb_meters",
+    "local_volume_ui",
+    "native_capture",
+    "stereo_playback",
+    "eleven_profile_configuration_matrix"
+  ],
+  "package_build_checks": [
+    {
+      "format": "mono192",
+      "role": "duplex",
+      "compiled": true,
+      "application_bytes": 519328,
+      "application_sha256": "a355de73ca24c8f2dcd4d0ce3de424e86840ecfd6947fc9e682e597d9a1ddac6",
+      "bundled_audio_tools_used": true,
+      "device_uploaded": true,
+      "flash_verified": true
+    },
+    {
+      "format": "stereo192",
+      "role": "mic",
+      "compiled": true,
+      "application_bytes": 511296,
+      "application_sha256": "d3379e5a2f1a71d98457764c5ce25c000b208fcf47a843f8357281121ed07220",
+      "bundled_audio_tools_used": true,
+      "device_uploaded": false
+    },
+    {
+      "format": "stereo192",
+      "role": "speaker",
+      "compiled": true,
+      "application_bytes": 518912,
+      "application_sha256": "6ac21768a70d51a4a4d1647a3c91421070c9a34bc41230a45b1441e41fe0a8ea",
+      "bundled_audio_tools_used": true,
+      "device_uploaded": false
+    },
+    {
+      "format": "stereo96",
+      "role": "duplex",
+      "compiled": true,
+      "application_bytes": 519424,
+      "application_sha256": "e7959c5620b054f831c294e6e305606b1689dd67d33e54664ad38c7561160d46",
+      "bundled_audio_tools_used": true,
+      "device_uploaded": true,
+      "flash_verified": true,
+      "ipad_chirps_functional_test": "passed"
+    },
+    {
+      "format": "stereo48",
+      "role": "speaker",
+      "compiled": true,
+      "application_bytes": 518928,
+      "application_sha256": "9c97aed07be6764250ee9635b6ba7cc2df94e9df203eab8acc5e2f75874d4635",
+      "bundled_audio_tools_used": true,
+      "device_uploaded": false
+    }
+  ],
+  "firmware_header_sha256": {
+    "UsbInterface.h": "408bf6d3c8fbdfaa5525e9d2b5d97e7fdeaaa699cd4f421437cdfd3fb1c58b0c",
+    "NormalEsperdyne.h": "88d38e44352bafe4effac9d5f735904c566284cc432bf7f8d52e6b0a4e240d03",
+    "LocalVolumeEncoder.h": "f332a077b9a3ff200e552e77771be09e13de071aa70bec1c714704520dd9038d",
+    "ListeningModes.h": "070952b0d03482ef93e20679231c3e4beddf34d234367b964c8215da096dc57b",
+    "EsperdyneConfig.h": "c55e80fdf1dca783baef0218020e1f83c6c49a4a23fc9d66d2755228bc873335"
+  },
+  "main_sketch_content_sha256": "900767d947370276b1f6b12016e1b0b265ab4253a02c395167caf6ec28fccd06",
+  "bundled_library_source_files_verified": 519,
+  "bundle_matches_working_source": true,
+  "renamed_sketch_matches_folder": true,
+  "active_documentation_links_verified": true,
+  "nested_git_metadata": false,
+  "recordings_and_binaries_included": false,
+  "platform_functional_tests": [
+    {
+      "date": "2026-11-29",
+      "test": "Esperdyne V1.2 with Chirps on iPad",
+      "platform": "iPad",
+      "application": "Chirps",
+      "firmware_profile": "stereo96 duplex",
+      "sample_rate_hz_configured": 96000,
+      "usb_input_channels_exposed": 2,
+      "usb_output_channels_exposed": 2,
+      "application_capture": "One selected input channel at a time",
+      "result": "pass",
+      "test_method": "Operator functional test",
+      "scope": "Combined V1.2 96 kHz duplex operation with Chirps on iPad",
+      "application_sha256": "e7959c5620b054f831c294e6e305606b1689dd67d33e54664ad38c7561160d46",
+      "flash_hash_verified": true,
+      "device_telemetry_collected": false,
+      "recording_files_or_screenshots_supplied": false,
+      "ipad_model": null,
+      "ipados_version": null,
+      "chirps_version": null,
+      "other_ipad_profiles_tested_in_this_session": [],
+      "adc_fsampen_required": "high",
+      "limitations": "Functional confirmation; no instrumented latency, continuity or buffer-counter measurements for this iPad run."
+    }
+  ],
+  "licence_notices": {
+    "software": "GPL-3.0-only",
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S",
+    "source_notice_update": "Licence comments clarified; executable text after removing comments and source line counts unchanged. Recorded binaries were built before this comment-only update.",
+    "source_hashes_before_notice_update": {
+      "esperdyne-v1.2.ino": "51b2292ef75529ed8d7ec9f87a87b7b163da0bca8aea05fc5dc6de1aa85f49d8",
+      "NormalEsperdyne.h": "8bd3c83d11ede614a44da95fc72bd8e9eedf805b6fe20f9ffa28a60cdc68ab88"
+    }
+  },
+  "configurable_startup": {
+    "source_default": "normal",
+    "host_regression_cases": 52,
+    "usb_default_builds_passed": [
+      "mono192 duplex",
+      "stereo96 duplex"
+    ],
+    "device_test": "mono192 USB-default flashed, verified and enumerated; operator confirmed both boot paths and normal heterodyne audio"
+  }
+}

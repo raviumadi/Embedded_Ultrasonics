@@ -106,7 +106,7 @@ Umadi, Ravi. ‘BATSY4-PRO: An Open-Source Multichannel Ultrasound Recorder for 
 
 See folder `field_recordings` for bat call sequences recorded using the Batsy4-Pro
 
-## License
+## Licence
 
 ### Hardware
 The hardware is licensed under the  

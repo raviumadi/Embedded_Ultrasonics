@@ -15,7 +15,7 @@ The following tables contain the Bill of Materials for the Batsy4-Pro and the fi
 | Circuit Switch                           | Power Supply ON/OFF                                          | 1        |             0.25 | Amazon.de                                                    |
 | Perforated PCB                           | System Base                                                  | 3        |             1.50 | Amazon.de                                                    |
 | Hexnut Screws                            | PCB Stacking                                                 | Assorted |                5 | Amazon.de                                                    |
-| Wiring                                   | 18/22 gauge colored wires,                                   | Assorted |                5 | Amazon.de                                                    |
+| Wiring                                   | 18/22 gauge coloured wires,                                   | Assorted |                5 | Amazon.de                                                    |
 | 6-Pin Connector                          | Mic power and signal connection                              | 1        |            14.99 | Amazon.de                                                    |
 | CR2032                                   | RTC Battery                                                  | 1        |             1.50 | Generic                                                      |
 | SPU0410LR5H-QB analogue MEMS microphones | Array Mics                                                   | 4        |             0.50 | Digikey.de                                                   |

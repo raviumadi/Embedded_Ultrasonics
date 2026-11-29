@@ -1,0 +1,121 @@
+0.109 HOST Device Esperdyne Speaker 192k Stereo input 0 output 2 rate 192000.0
+0.109 HOST status 0
+0.114 HOST Control mute 0.0 0
+0.115 SERIAL [
+0.116 SERIAL W] USBAudioStreamBase.h : 71 - setVolume 0.251189 channel: 0
+0.116 HOST Control volume -12.0 0
+0.257 HOST Start 0
+0.423 SERIAL in=0 out=1 adc=0 dac=13307136 peak=0,0 playpeak=0 in_ok=0 in_fail=0 out_pkts=185 out_bytes=142080 out_drop=0 fifo=1407 under=0 a
+0.424 SERIAL dc_over=0 write_err=0 rxwords=221 txfloor=222 alloc=1 heap=20620
+0.424 SERIAL 0 ppm=-316 capgain=0.25119 outgain=0.25119 localvol=100 dsp_us=0
+0.425 SERIAL 
+1.424 SERIAL in=0 out=1 adc=0 dac=14076672 peak=0,0 playpeak=130 in_ok=0 in_fail=0 out_pkts=1187 out_bytes=911616 out_drop=0 fifo=1352 under=
+1.425 SERIAL 0 adc_over=0 write_err=0 rxwords=221 txfloor=222 alloc=1 heap=206200 ppm=108 capgain=0.25119 outgain=0.25119 localvol=100 dsp_us
+1.426 SERIAL =0
+2.426 SERIAL in=0 out=1 adc=0 dac=14846208 peak=0,0 playpeak=130 in_ok=0 in_fail=0 out_pkts=2189 out_bytes=1681152 out_drop=0 fifo=1345 under
+2.427 SERIAL =0 adc_over=0 write_err=0 rxwords=221 txfloor=222 alloc=1 heap=206200 ppm=10 capgain=0.25119 outgain=0.25119 localvol=100 dsp_us
+2.428 SERIAL =0
+3.427 SERIAL in=0 out=1 adc=0 dac=15614208 peak=0,0 playpeak=130 in_ok=0 in_fail=0 out_pkts=3189 out_bytes=2449152 out_drop=0 fifo=1344 under
+3.428 SERIAL =0 adc_over=0 write_err=0 rxwords=221 txfloor=222 alloc=1 heap=206200 ppm=0 capgain=0.25119 outgain=0.25119 localvol=100 dsp_us=
+3.429 SERIAL 0
+4.429 SERIAL in=0 out=1 adc=0 dac=16384512 peak=0,0 playpeak=130 in_ok=0 in_f
+4.430 SERIAL ail=0 out_pkts=4192 out_bytes=3219456 out_drop=0 fifo=1344 under
+4.430 SERIAL =0 adc_over=0 write_err=0 rxwords=221 txfloor=222 alloc=1 heap=2
+4.431 SERIAL 06200 ppm=0 capgain=0.25119 outgain=0.25119 localvol=100 dsp_us=0
+5.430 SERIAL in=0 out=1 adc=0 dac=17152512 peak=0,0 playpeak=130 in_ok=0 in_fail=0 out_pkts=5192 out_bytes=3987456 out_drop=0 fifo=1344 under
+5.431 SERIAL =0 adc_over=0 write_err=0 rxwords=221 txfloor=222 alloc=1 heap=2
+5.431 SERIAL 06200 ppm=0 capgain=0.25119 outgain=0.25119 localvol=100 dsp_us=
+5.432 SERIAL 0
+6.429 SERIAL in=0 out=1 adc=0 dac=17920512 peak=0,0 playpeak=130 in_ok=0 in_f
+6.430 SERIAL ail=0 out_pkts=6192 out_bytes=4755456 out_drop=0 fifo=1344 under
+6.430 SERIAL =0 adc_over=0 write_err=0 rxwords=221 txfloor=222 alloc=1 heap=2
+6.431 SERIAL 06200 ppm=0 capgain=0.25119 outgain=0.25119 localvol=100 dsp_us=0
+7.429 SERIAL in=0 out=1 adc=0 dac=18688512 peak=0,0 playpeak=130 in_ok=0 in_f
+7.429 SERIAL ail=0 out_pkts=7192 out_bytes=5523456 out_drop=0 fifo=1344 under
+7.430 SERIAL =0 adc_over=0 write_err=0 rxwords=221 txfloor=222 alloc=1 heap=2
+7.430 SERIAL 06200 ppm=0 capgain=0.25119 outgain=0.25119 localvol=100 dsp_us=
+7.431 SERIAL 0
+8.429 SERIAL in=0 out=1 adc=0 dac=19456512 peak=0,0 playpeak=130 in_ok=0 in_fail=0 out_pkts=8192 out_bytes=6291456 out_drop=0 fifo=1344 under
+8.430 SERIAL =0 adc_over=0 write_err=0 rxwords=221 txfloor=222 alloc=1 heap=206200 ppm=0 capgain=0.25119 outgain=0.25119 localvol=95 dsp_us=0
+8.431 SERIAL 
+9.429 SERIAL in=0 out=1 adc=0 dac=20224512 peak=0,0 playpeak=123 in_ok=0 in_f
+9.429 SERIAL ail=0 out_pkts=9192 out_bytes=7059456 out_drop=0 fifo=1344 under
+9.430 SERIAL =0 adc_over=0 write_err=0 rxwords=221 txfloor=222 alloc=1 heap=2
+9.430 SERIAL 06200 ppm=0 capgain=0.25119 outgain=0.25119 localvol=95 dsp_us=0
+9.431 SERIAL 
+10.429 SERIAL in=0 out=1 adc=0 dac=20993280 peak=0,0 playpeak=123 in_ok=0 in_f
+10.430 SERIAL ail=0 out_pkts=10193 out_bytes=7828224 out_drop=0 fifo=1344 unde
+10.430 SERIAL r=0 adc_over=0 write_err=0 rxwords=221 txfloor=222 alloc=1 heap=
+10.431 SERIAL 206200 ppm=0 capgain=0.25119 outgain=0.25119 localvol=95 dsp_us=0
+10.477 SERIAL [
+10.477 SERIAL W] USBAudioStreamBase.h : 90 - setMute true channel: 0
+10.480 HOST Control mute 1.0 0
+11.082 SERIAL [
+11.083 SERIAL W] USBAudioStreamBase.h : 90 - setMute false channel: 0
+11.087 HOST Control mute 0.0 0
+11.430 SERIAL in=0 out=1 adc=0 dac=21761280 peak=0,0 playpeak=0 in_ok=0 in_fail=0 out_pkts=11193 out_bytes=8596224 out_drop=0 fifo=1344 under=
+11.431 SERIAL 0 adc_over=0 write_err=0 rxwords=221 txfloor=222 alloc=1 heap=20
+11.431 SERIAL 6200 ppm=0 capgain=0.25119 outgain=0.25119 localvol=95 dsp_us=0
+11.564 SERIAL [
+11.565 SERIAL W] USBAudioStreamBase.h : 71 - setVolume 0.501187 channel: 0
+11.565 HOST Control volume -6.0 0
+12.275 SERIAL [
+12.276 SERIAL W] USBAudioStreamBase.h : 71 - setVolume 0.251189 channel: 0
+12.280 HOST Control volume -12.0 0
+12.430 SERIAL in=0 out=1 adc=0 dac=22529280 peak=0,0 playpeak=0 in_ok=0 in_fail=0 out_pkts=12192 out_bytes=9363456 out_drop=0 fifo=1313 under=
+12.431 SERIAL 0 adc_over=0 write_err=0 rxwords=221 txfloor=222 alloc=1 heap=20
+12.431 SERIAL 6200 ppm=-417 capgain=0.25119 outgain=0.25119 localvol=95 dsp_us
+12.432 SERIAL =0
+13.430 SERIAL in=0 out=1 adc=0 dac=23297280 peak=0,0 playpeak=0 in_ok=0 in_fail=0 out_pkts=13192 out_bytes=10131456 out_drop=0 fifo=1342 under
+13.431 SERIAL =0 adc_over=0 write_err=0 rxwords=221 txfloor=222 alloc=1 heap=2
+13.431 SERIAL 06200 ppm=-32 capgain=0.25119 outgain=0.25119 localvol=95 dsp_us
+13.432 SERIAL =0
+14.289 HOST {
+  "captured_duration_s" : 0,
+  "captured_frames" : 0,
+  "control_events" : [
+    {
+      "kind" : "mute",
+      "status" : 0,
+      "time_s" : 0,
+      "value" : 0
+    },
+    {
+      "kind" : "volume",
+      "status" : 0,
+      "time_s" : 0,
+      "value" : -12
+    },
+    {
+      "kind" : "mute",
+      "status" : 0,
+      "time_s" : 10.215541005134583,
+      "value" : 1
+    },
+    {
+      "kind" : "mute",
+      "status" : 0,
+      "time_s" : 10.821160078048706,
+      "value" : 0
+    },
+    {
+      "kind" : "volume",
+      "status" : 0,
+      "time_s" : 11.303902983665466,
+      "value" : -6
+    },
+    {
+      "kind" : "volume",
+      "status" : 0,
+      "time_s" : 12.014056086540222,
+      "value" : -12
+    }
+  ],
+  "device" : "Esperdyne Speaker 192k Stereo",
+  "input_channels" : 0,
+  "output_channels" : 2,
+  "output_queued_frames" : 2696640,
+  "role" : "speaker",
+  "sample_rate" : 192000,
+  "start_status" : 0
+}

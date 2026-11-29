@@ -1,0 +1,65 @@
+{
+  "captured_duration_s": 29.992,
+  "captured_frames": 5758464,
+  "control_events": [
+    {
+      "kind": "mute",
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "kind": "volume",
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "kind": "mute",
+      "status": 0,
+      "time_s": 3.0032780170440674,
+      "value": 1
+    },
+    {
+      "kind": "mute",
+      "status": 0,
+      "time_s": 4.514718055725098,
+      "value": 0
+    },
+    {
+      "kind": "volume",
+      "status": 0,
+      "time_s": 6.002220034599304,
+      "value": -6
+    },
+    {
+      "kind": "volume",
+      "status": 0,
+      "time_s": 8.01889705657959,
+      "value": 0
+    }
+  ],
+  "device": "Esperdyne Mic 192k Stereo",
+  "input_channels": 2,
+  "output_channels": 0,
+  "output_queued_frames": 0,
+  "role": "mic",
+  "sample_rate": 192000,
+  "start_status": 0,
+  "peaks": [
+    2962,
+    2894
+  ],
+  "clipped_samples": 0,
+  "mute_interval_peaks": [
+    0,
+    0
+  ],
+  "channel_correlation": 0.4690977756336299,
+  "identical_channel_fraction": 0.10436949853294211,
+  "telemetry": "No native USB CDC in stereo192 microphone profile; hardware FIFO/overrun counters not collected",
+  "usb_cdc": false,
+  "diagnostics": "UART COM connector",
+  "image_sha256": "78c6de75c8679132bc1a9f7ca75f76736d16d57a5ac4ab2ded8978ff00968d87",
+  "headphone_left_right_and_volume_user_confirmed": false
+}

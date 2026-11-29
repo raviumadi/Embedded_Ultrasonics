@@ -1,4 +1,4 @@
-## **License**
+## **Licence**
 
 This project uses **different open licences for hardware, software, and documentation**, as detailed below.
 

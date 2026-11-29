@@ -1,0 +1,198 @@
+{
+  "capture_frames": 1250816,
+  "control_events": [
+    {
+      "channel": 0,
+      "input": true,
+      "mute": true,
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "channel": 0,
+      "input": true,
+      "mute": false,
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "channel": 0,
+      "input": false,
+      "mute": true,
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "channel": 0,
+      "input": false,
+      "mute": false,
+      "status": 0,
+      "time_s": 0,
+      "value": -12
+    },
+    {
+      "channel": 1,
+      "input": true,
+      "mute": true,
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "channel": 1,
+      "input": true,
+      "mute": false,
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "channel": 1,
+      "input": false,
+      "mute": true,
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "channel": 1,
+      "input": false,
+      "mute": false,
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "channel": 2,
+      "input": true,
+      "mute": true,
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "channel": 2,
+      "input": true,
+      "mute": false,
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "channel": 2,
+      "input": false,
+      "mute": true,
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "channel": 2,
+      "input": false,
+      "mute": false,
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "channel": 2,
+      "input": true,
+      "mute": true,
+      "status": 0,
+      "time_s": 16.020748019218445,
+      "value": 1
+    },
+    {
+      "channel": 2,
+      "input": true,
+      "mute": true,
+      "status": 0,
+      "time_s": 17.511898040771484,
+      "value": 0
+    },
+    {
+      "channel": 1,
+      "input": true,
+      "mute": false,
+      "status": 0,
+      "time_s": 19.018139958381653,
+      "value": -6
+    },
+    {
+      "channel": 1,
+      "input": true,
+      "mute": false,
+      "status": 0,
+      "time_s": 21.010406970977783,
+      "value": 0
+    },
+    {
+      "channel": 1,
+      "input": false,
+      "mute": false,
+      "status": 0,
+      "time_s": 22.01124405860901,
+      "value": -6
+    },
+    {
+      "channel": 1,
+      "input": false,
+      "mute": false,
+      "status": 0,
+      "time_s": 23.012240052223206,
+      "value": 0
+    }
+  ],
+  "duration_s": 26.058666666666667,
+  "inputs": 2,
+  "output_queued_frames": 1255680,
+  "outputs": 2,
+  "sample_rate": 48000,
+  "channels_stats": [
+    {
+      "peak": 1526,
+      "rms": 18.02484686414279,
+      "clipping_samples": 0
+    },
+    {
+      "peak": 657,
+      "rms": 10.774992270101308,
+      "clipping_samples": 0
+    }
+  ],
+  "channel_correlation": 0.14692525346433097,
+  "identical_channel_fraction": 0.2596281147666803,
+  "channel2_mute_interval_peaks": [
+    9,
+    0
+  ],
+  "observed_counters": {
+    "out_drop": [
+      0
+    ],
+    "under": [
+      0
+    ],
+    "adc_over": [
+      0
+    ],
+    "write_err": [
+      0
+    ],
+    "dsp_us": [
+      8,
+      9
+    ],
+    "localvol": [
+      100
+    ]
+  },
+  "headphone_left_right_user_confirmed": true,
+  "local_volume_user_confirmed": false,
+  "adc_native_rate": true,
+  "adc_mclk_hz": 24576000,
+  "image_sha256": "d6948618d052a4596ce1245cfc2f9e2f07a3249bb13975bac1f47ffe86a3e2d4"
+}

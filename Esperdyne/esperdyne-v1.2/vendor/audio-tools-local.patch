@@ -1,0 +1,229 @@
+diff --git a/src/AudioTools/Communication/USB/USBAudio2DescriptorBuilder.h b/src/AudioTools/Communication/USB/USBAudio2DescriptorBuilder.h
+index 5624681..6d3b42c 100644
+--- a/src/AudioTools/Communication/USB/USBAudio2DescriptorBuilder.h
++++ b/src/AudioTools/Communication/USB/USBAudio2DescriptorBuilder.h
+@@ -1,4 +1,7 @@
+ #pragma once
++#ifndef USB_AUDIO_EXTRA_PACKET_SAMPLES
++#define USB_AUDIO_EXTRA_PACKET_SAMPLES 1
++#endif
+ #include <cstdint>
+ #include <cstring>
+ 
+@@ -161,7 +164,7 @@ class USBAudio2DescriptorBuilder {
+   // may send ceil(rate/1000)+1 samples in occasional frames to stay in sync.
+   uint16_t calcPacketSizeForRate(uint32_t rate) const {
+     const uint16_t bytes_per_sample = (p_config->bits_per_sample / 8) * p_config->channels;
+-    return bytes_per_sample * (uint16_t)(((rate + 999) / 1000) + 1);
++    return bytes_per_sample * (uint16_t)(((rate + 999) / 1000) + USB_AUDIO_EXTRA_PACKET_SAMPLES);
+   }
+ 
+   // Isochronous packet size for one 1 ms frame at the configured rate/format.
+@@ -173,7 +176,7 @@ class USBAudio2DescriptorBuilder {
+   // division (44.1 → 45), but the +1 makes this safe for all rates.
+   uint16_t calcMaxPacketSize() const {
+     const uint16_t bytes_per_sample = (p_config->bits_per_sample / 8) * p_config->channels;
+-    return bytes_per_sample * (uint16_t)(((p_config->sample_rate + 999) / 1000) + 1);
++    return bytes_per_sample * (uint16_t)(((p_config->sample_rate + 999) / 1000) + USB_AUDIO_EXTRA_PACKET_SAMPLES);
+   }
+ 
+  protected:
+diff --git a/src/AudioTools/Communication/USB/USBAudioBackendTinyUSB.h b/src/AudioTools/Communication/USB/USBAudioBackendTinyUSB.h
+index 1b2ef97..b508adc 100644
+--- a/src/AudioTools/Communication/USB/USBAudioBackendTinyUSB.h
++++ b/src/AudioTools/Communication/USB/USBAudioBackendTinyUSB.h
+@@ -1,4 +1,8 @@
+ #pragma once
++#ifdef CONFIG_IDF_TARGET_ESP32S3
++#include "soc/usb_dwc_struct.h"
++#include "soc/soc.h"
++#endif
+ #include "AudioTools/Communication/USB/USBAudioBackend.h"
+ 
+ extern "C" {
+@@ -91,6 +95,14 @@ class USBAudioBackendTinyUSB : public USBAudioBackend {
+ 
+   bool transfer(uint8_t rhport, uint8_t ep_addr, uint8_t* buffer,
+                uint16_t length) override {
++#ifdef CONFIG_IDF_TARGET_ESP32S3
++    // Diagnostic workaround: old DWC2 ISO-IN timeout recovery clears USBAEP.
++    // Preserve endpoint activity as newer upstream DWC2 recovery does.
++    if ((ep_addr & 0x80) && (ep_addr & 0x0f)) {
++      auto& ctl = USB_DWC.in_eps[(ep_addr & 0x0f) - 1].diepctl_reg;
++      if (!(ctl.val & (1u << 15))) ctl.val |= (1u << 15);
++    }
++#endif
+     return TU_AUDIO_EDPT_XFER(rhport, ep_addr, buffer, length);
+   }
+ 
+diff --git a/src/AudioTools/Communication/USB/USBAudioDeviceBase.h b/src/AudioTools/Communication/USB/USBAudioDeviceBase.h
+index ad21c8a..29ae250 100644
+--- a/src/AudioTools/Communication/USB/USBAudioDeviceBase.h
++++ b/src/AudioTools/Communication/USB/USBAudioDeviceBase.h
+@@ -314,6 +314,8 @@ public:
+ 
+       // master (index 0) + one per channel
+       setupVolumeState();
++      capture_volume_.assign((size_t)config_.channels+1,1.0f);
++      capture_mute_.assign((size_t)config_.channels+1,0);
+ 
+ 
+       audiod_init();
+@@ -360,6 +362,12 @@ public:
+ 
+ 
+   /** @brief Returns true if the host has opened the IN (capture) stream. */
++  float captureVolume(uint8_t ch) const { return ch<capture_volume_.size()?capture_volume_[ch]:1.0f; }
++  bool captureMute(uint8_t ch) const { return ch<capture_mute_.size()?capture_mute_[ch]!=0:false; }
++  float captureGain(uint8_t ch=1) const {
++    if(captureMute(0)||captureMute(ch))return 0.0f;
++    return captureVolume(0)*captureVolume(ch);
++  }
+   bool isStreamingActiveTx() const override {
+     for (const auto& fct : audiod_fct_) {
+       if (fct.ep_in != 0) return true;
+@@ -904,6 +912,8 @@ public:
+   // class. A native-HAL backend with no such registration concept would
+   // instead call these directly from its own ISR/init code.
+  public:
++  volatile uint32_t dbgResets=0, dbgAlt0=0, dbgAlt1=0, dbgClockSet=0;
++  volatile uint32_t dbgXferSuccess=0, dbgXferFailed=0, dbgSubmitFailed=0;
+   void audiod_init(void) {
+     audiod_fct_.resize(getAudioCount());
+ 
+@@ -941,6 +951,7 @@ public:
+   }
+ 
+   void audiod_reset(uint8_t rhport) {
++    dbgResets++;
+     (void)rhport;
+     for (uint8_t i = 0; i < getAudioCount(); i++) {
+       audiod_function_t* audio = &audiod_fct_[i];
+@@ -1128,6 +1139,7 @@ public:
+             if (entityID == USBAudio2DescriptorBuilder::ENTITY_CLOCK &&
+                 ctrlSel == kAudioCsCtrlSamFreq &&
+                 p_request.bRequest == kAudioCsReqCur) {
++              dbgClockSet++;
+               setSampleRate(descU32(cb));
+             }
+ 
+@@ -1135,12 +1147,16 @@ public:
+             if (isFeatureUnit(entityID) &&
+                 p_request.bRequest == kAudioCsReqCur) {
+               uint8_t channel = u16Low(p_request.wValue);
++              const bool capture = isEpInEnabled() && isEpOutEnabled() &&
++                  entityID == USBAudio2DescriptorBuilder::ENTITY_FU2;
+               if (ctrlSel == AUDIO_FU_CTRL_MUTE) {
+-                setMute(cb[0] != 0, channel);
++                if(capture) { if(channel<capture_mute_.size())capture_mute_[channel]=cb[0]!=0; }
++                else setMute(cb[0] != 0, channel);
+               } else if (ctrlSel == AUDIO_FU_CTRL_VOLUME) {
+                 int16_t v;
+                 memcpy(&v, cb, 2);
+-                setVolume(uac2ToFloat(v), channel);
++                if(capture) { if(channel<capture_volume_.size())capture_volume_[channel]=constrain(uac2ToFloat(v),0.0f,1.0f); }
++                else setVolume(uac2ToFloat(v), channel);
+               }
+             }
+ 
+@@ -1195,6 +1211,7 @@ public:
+       }
+       if (isEpInEnabled() && audio->ep_in == ep_addr &&
+           audio->alt_setting.size() != 0) {
++        if (result == UsbXferResult::Success) dbgXferSuccess++; else dbgXferFailed++;
+         xfer_cb_tx_count_ = xfer_cb_tx_count_ + 1;
+ 
+         uint16_t frame_bytes = isEpInFlowControlEnabled()
+@@ -1212,7 +1229,7 @@ public:
+           uint16_t n = (uint16_t)bufferTx().readArray(dst, frame_bytes);
+           tx_fifo_read_total_ += n;
+           if (n < frame_bytes) memset(dst + n, 0, frame_bytes - n);
+-          (void)backend().transfer(rhport, audio->ep_in, dst, frame_bytes);
++          if (!backend().transfer(rhport, audio->ep_in, dst, frame_bytes)) dbgSubmitFailed++;
+         }
+         return true;
+       }
+@@ -1269,6 +1286,9 @@ public:
+   }
+ 
+  protected:
++  std::vector<float> capture_volume_;
++  std::vector<uint8_t> capture_mute_;
++
+   // ── Clock Source GET handler ────────────────────────────────────────────
+   bool handleClockSourceGet(uint8_t rhport,
+                             UsbSetupPacket const& p_request,
+@@ -1322,14 +1342,16 @@ public:
+                             uint8_t* cb) {
+     uint8_t ctrlSel = u16High(p_request.wValue);
+     uint8_t channel = u16Low(p_request.wValue);
++    const bool capture = isEpInEnabled() && isEpOutEnabled() &&
++        u16High(p_request.wIndex) == USBAudio2DescriptorBuilder::ENTITY_FU2;
+     if (ctrlSel == AUDIO_FU_CTRL_MUTE &&
+         p_request.bRequest == kAudioCsReqCur) {
+-      cb[0] = isMute(channel) ? 1 : 0;
++      cb[0] = (capture ? captureMute(channel) : isMute(channel)) ? 1 : 0;
+       return backend().controlTransfer(rhport, p_request, cb, 1);
+     }
+     if (ctrlSel == AUDIO_FU_CTRL_VOLUME) {
+       if (p_request.bRequest == kAudioCsReqCur) {
+-        int16_t v = floatToUac2(volume(channel));
++        int16_t v = floatToUac2(capture ? captureVolume(channel) : volume(channel));
+         memcpy(cb, &v, 2);
+         return backend().controlTransfer(rhport, p_request, cb, 2);
+       }
+@@ -1929,6 +1951,7 @@ public:
+                             UsbSetupPacket const& p_request) {
+     uint8_t const itf = u16Low(p_request.wIndex);
+     uint8_t const alt = u16Low(p_request.wValue);
++    if (alt == 0) dbgAlt0++; else dbgAlt1++;
+     LOGD("SET_ITF itf=%u alt=%u [start]", itf, alt);
+ 
+     uint8_t func_id, idxItf;
+@@ -2044,7 +2067,7 @@ public:
+         (uint16_t)(sample_normimal * audio->n_channels_tx *
+                    audio->n_bytes_per_sample_tx);
+     const uint16_t packet_sz_tx_max =
+-        (uint16_t)((sample_normimal + 1) * audio->n_channels_tx *
++        (uint16_t)((sample_normimal + USB_AUDIO_EXTRA_PACKET_SAMPLES) * audio->n_channels_tx *
+                    audio->n_bytes_per_sample_tx);
+ 
+     // Endpoint size must larger than packet size
+diff --git a/src/AudioTools/Communication/USB/USBAudioStreamBase.h b/src/AudioTools/Communication/USB/USBAudioStreamBase.h
+index 7bad0e7..186ca5b 100644
+--- a/src/AudioTools/Communication/USB/USBAudioStreamBase.h
++++ b/src/AudioTools/Communication/USB/USBAudioStreamBase.h
+@@ -5,6 +5,7 @@
+ #pragma push_macro("abs")
+ #undef abs
+ 
++#include <cmath>
+ #include <cstddef>
+ #include <cstdint>
+ #include <functional>
+@@ -306,21 +307,18 @@ class USBAudioStreamBase : public AudioStream, public VolumeSupport {
+    *  0.0 maps to 0x8000 (silence), 1.0 maps to 0 (0 dB). */
+   static constexpr int16_t kVolumeMinDb256 = -25600;  // -100 dB in 1/256 dB
+ 
+-  /** @brief Convert linear volume (0.0–1.0) to UAC2 int16 (1/256 dB).
+-   *  Linear mapping: 0.0 → -100 dB (min), 1.0 → 0 dB (max). */
++  /** @brief Convert amplitude gain to UAC2 1/256 dB units. */
+   static int16_t floatToUac2(float vol) {
+     if (vol <= 0.0f) return (int16_t)0x8000;
+     if (vol >= 1.0f) return 0;
+-    return (int16_t)((1.0f - vol) * kVolumeMinDb256);
++    return (int16_t)lroundf(fmaxf(-100.0f, 20.0f * log10f(vol)) * 256.0f);
+   }
+ 
+-  /** @brief Convert UAC2 int16 (1/256 dB) to linear volume (0.0–1.0).
+-   *  Linear mapping within the -100..0 dB range reported by GET_RANGE. */
++  /** @brief Convert UAC2 1/256 dB units to amplitude gain. */
+   static float uac2ToFloat(int16_t v) {
+     if (v == (int16_t)0x8000) return 0.0f;
+     if (v >= 0) return 1.0f;
+-    if (v <= kVolumeMinDb256) return 0.0f;
+-    return 1.0f - (float)v / (float)kVolumeMinDb256;
++    return powf(10.0f, fmaxf(-100.0f, (float)v / 256.0f) / 20.0f);
+   }
+ 
+   static bool isValidBitsPerSample(uint8_t bps) {

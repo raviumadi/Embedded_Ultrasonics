@@ -62,7 +62,7 @@ The system consists of two components:
 - Test and confirm the MAC addresses are correctly paired
 - You may extend the system for more channels or longer pulses if required
 
-## **License**
+## **Licence**
 
 This work is licensed under a  
 [Creative Commons Attribution–NonCommercial 4.0 International License](https://creativecommons.org/licenses/by-nc/4.0/).

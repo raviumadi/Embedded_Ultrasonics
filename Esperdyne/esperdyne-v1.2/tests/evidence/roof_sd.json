@@ -1,0 +1,51 @@
+{
+  "file": "REC024.WAV",
+  "source": "REC024.WAV (original SD-card recording; retained in local ESP-UAC evidence archive)",
+  "sample_rate_hz": 192000,
+  "channels": 2,
+  "bits_per_sample": 16,
+  "frames": 960000,
+  "duration_s": 5.0,
+  "payload_bytes": 3840000,
+  "sha256": "eac1bbb9c2063c8b97806fd928276b8b3279ed8586480b0edb793c8369cc8f30",
+  "spectrogram": {
+    "window": "Hann",
+    "window_samples": 1024,
+    "hop_samples": 192,
+    "window_ms": 5.333333333333333,
+    "hop_ms": 1.0,
+    "frequency_bin_hz": 187.5,
+    "color_min_dbfs": -105.0,
+    "color_max_dbfs": -50.0,
+    "scale": "2*abs(rFFT)/sum(window); DC/Nyquist single-sided correction"
+  },
+  "channel_correlation": 0.15921295901648855,
+  "channel_stats": [
+    {
+      "channel": 1,
+      "min_count": -99,
+      "max_count": 85,
+      "peak_dbfs": -50.39629480724336,
+      "rms_dbfs": -73.18474913510164,
+      "mean_count": -0.5001083333333334,
+      "clipped_samples": 0,
+      "longest_exact_zero_run_ms": 0.041666666666666664,
+      "strongest_ultrasonic_window_s": 3.7716666666666665,
+      "peak_frequency_in_that_window_khz": 38.8125,
+      "ultrasonic_window_power_peak_to_median_db": 30.431520462036133
+    },
+    {
+      "channel": 2,
+      "min_count": -116,
+      "max_count": 119,
+      "peak_dbfs": -48.79805947134375,
+      "rms_dbfs": -72.54450258921315,
+      "mean_count": -0.528528125,
+      "clipped_samples": 0,
+      "longest_exact_zero_run_ms": 0.041666666666666664,
+      "strongest_ultrasonic_window_s": 2.607666666666667,
+      "peak_frequency_in_that_window_khz": 37.875,
+      "ultrasonic_window_power_peak_to_median_db": 32.3868522644043
+    }
+  ]
+}

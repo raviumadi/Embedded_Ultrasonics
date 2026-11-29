@@ -1,0 +1,129 @@
+0.531 HOST Device Esperdyne Duplex 48k Stereo inputs 2 outputs 2 rate 48000.0
+0.533 HOST Control true true 0 0.0
+0.533 HOST 0
+0.534 HOST Control true false 0 0.0 0
+0.535 HOST Control false true 0 0.0 0
+0.537 SERIAL [
+0.537 SERIAL W] USBAudioStreamBase.h : 71 - setVolume 0.251189 channel: 0
+0.538 HOST Control false false 0 -12.0
+0.538 HOST 0
+0.663 HOST Control true true 1 0.0 0
+0.664 HOST Control true false 1 0.0 0
+0.665 HOST Control false true 1 0.0
+0.665 HOST 0
+0.666 HOST Control false false 1 0.0 0
+0.667 HOST Control true true 2 0.0 0
+0.667 HOST Control true false 2 0.0
+0.667 HOST 0
+0.668 HOST Control false true 2 0.0 0
+0.669 HOST Control false false 2 0.0
+0.669 HOST 0
+0.817 HOST Start 0 0
+0.933 SERIAL in=1 out=1 adc=2304576 dac=2304576 peak=431,347 playpeak=0 in_ok
+0.933 SERIAL =192 in_fail=4 out_pkts=168 out_bytes=32256 out_drop=0 fifo=340
+0.933 SERIAL under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1 he
+0.934 SERIAL ap=203988 ppm=-183 capgain=1.00000 outgain=0.25119 localvol=100 dsp_us=9
+1.933 SERIAL in=1 out=1 adc=2496576 dac=2496576 peak=650,361 playpeak=130 in_ok=1192 in_fail=4 out_pkts=1168 out_bytes=224256 out_drop=0 fifo
+1.933 SERIAL =339 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1 heap=203988 ppm=35 capgain=1.00000 outgain=0.25119 localvol=1
+1.933 SERIAL 00 dsp_us=9
+2.933 SERIAL in=1 out=1 adc=2688576 dac=2688576 peak=672,423 playpeak=130 in_
+2.933 SERIAL ok=2192 in_fail=4 out_pkts=2168 out_bytes=416256 out_drop=0 fifo
+2.933 SERIAL =338 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc
+2.933 SERIAL =1 heap=203988 ppm=20 capgain=1.00000 outgain=0.25119 localvol=1
+2.933 SERIAL 00 dsp_us=9
+3.933 SERIAL in=1 out=1 adc=2880576 dac=2880576 peak=267,156 playpeak=130 in_
+3.933 SERIAL ok=3192 in_fail=4 out_pkts=3168 out_bytes=608256 out_drop=0 fifo
+3.933 SERIAL =337 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc
+3.933 SERIAL =1 heap=203988 ppm=10 capgain=1.00000 outgain=0.25119 localvol=1
+3.933 SERIAL 00 dsp_us=9
+4.933 SERIAL in=1 out=1 adc=3072576 dac=3072576 peak=340,158 playpeak=129 in_
+4.933 SERIAL ok=4192 in_fail=4 out_pkts=4168 out_bytes=800256 out_drop=0 fifo
+4.933 SERIAL =337 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1 heap=203988 ppm=10 capgain=1.00000 outgain=0.25119 localvol=1
+4.933 SERIAL 00 dsp_us=9
+5.933 SERIAL in=1 out=1 adc=3264576 dac=3264576 peak=30,20 playpeak=130 in_ok
+5.933 SERIAL =5192 in_fail=4 out_pkts=5168 out_bytes=992256 out_drop=0 fifo=3
+5.933 SERIAL 36 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1
+5.933 SERIAL heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100
+5.933 SERIAL dsp_us=9
+6.933 SERIAL in=1 out=1 adc=3456576 dac=3456576 peak=868,585 playpeak=130 in_ok=6192 in_fail=4 out_pkts=6168 out_bytes=1184256 out_drop=0 fif
+6.934 SERIAL o=336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100 dsp_us=9
+7.933 SERIAL in=1 out=1 adc=3648576 dac=3648576 peak=161,93 playpeak=130 in_ok=7192 in_fail=4 out_pkts=7168 out_bytes=1376256 out_drop=0 fifo
+7.933 SERIAL =336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100 dsp_us=9
+8.933 SERIAL in=1 out=1 adc=3840576 dac=3840576 peak=1526,657 playpeak=130 in_ok=8192 in_fail=4 out_pkts=8168 out_bytes=1568256 out_drop=0 fifo=336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 all
+8.933 SERIAL oc=1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=
+8.933 SERIAL 100 dsp_us=9
+9.933 SERIAL in=1 out=1 adc=4032576 dac=4032576 peak=310,139 playpeak=130 in_ok=9192 in_fail=4 out_pkts=9168 out_bytes=1760256 out_drop=0 fif
+9.933 SERIAL o=336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=1
+9.933 SERIAL 00 dsp_us=9
+10.933 SERIAL in=1 out=1 adc=4224576 dac=4224576 peak=596,372 playpeak=130 in_ok=10192 in_fail=4 out_pkts=10168 out_bytes=1952256 out_drop=0 f
+10.933 SERIAL ifo=336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100 dsp_us=9
+11.933 SERIAL in=1 out=1 adc=4416576 dac=4416576 peak=316,208 playpeak=130 in_ok=11192 in_fail=4 out_pkts=11168 out_bytes=2144256 out_drop=0 f
+11.933 SERIAL ifo=336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100 dsp_us=9
+12.933 SERIAL in=1 out=1 adc=4608576 dac=4608576 peak=582,454 playpeak=130 in_ok=12192 in_fail=4 out_pkts=12168 out_bytes=2336256 out_drop=0 f
+12.933 SERIAL ifo=336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100 dsp_us=9
+13.933 SERIAL in=1 out=1 adc=4800576 dac=4800576 peak=420,239 playpeak=130 in_ok=13192 in_fail=4 out_pkts=13168 out_bytes=2528256 out_drop=0 fifo=336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 al
+13.934 SERIAL loc=1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100 dsp_us=9
+14.933 SERIAL in=1 out=1 adc=4992576 dac=4992576 peak=228,180 playpeak=130 in_ok=14192 in_fail=4 out_pkts=14168 out_bytes=2720256 out_drop=0 fifo=336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 al
+14.934 SERIAL loc=1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100 dsp_us=8
+15.933 SERIAL in=1 out=1 adc=5184576 dac=5184576 peak=489,332 playpeak=130 in_ok=15192 in_fail=4 out_pkts=15168 out_bytes=2912256 out_drop=0 f
+15.934 SERIAL ifo=336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100 dsp_us=8
+16.843 HOST Control true true 2 1.0 0
+16.933 SERIAL in=1 out=1 adc=5376576 dac=5376576 peak=483,337 playpeak=0 in_ok=16192 in_fail=4 out_pkts=16168 out_bytes=3104256 out_drop=0 fif
+16.933 SERIAL o=336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100 dsp_us=8
+17.933 SERIAL in=1 out=1 adc=5568576 dac=5568576 peak=10,10 playpeak=0 in_ok=1
+17.933 SERIAL 7192 in_fail=4 out_pkts=17168 out_bytes=3296256 out_drop=0 fifo=
+17.933 SERIAL 336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=
+17.933 SERIAL 1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100
+17.933 SERIAL dsp_us=8
+18.337 HOST Control true true 2 0.0 0
+18.933 SERIAL in=1 out=1 adc=5760576 dac=5760576 peak=10,11 playpeak=0 in_ok=18192 in_fail=4 out_pkts=18168 out_bytes=3488256 out_drop=0 fifo=
+18.933 SERIAL 336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100 dsp_us=9
+19.844 HOST Control true false 1 -6.0 0
+19.933 SERIAL in=1 out=1 adc=5952576 dac=5952576 peak=15,14 playpeak=0 in_ok=1
+19.933 SERIAL 9192 in_fail=4 out_pkts=19168 out_bytes=3680256 out_drop=0 fifo=
+19.933 SERIAL 336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=
+19.933 SERIAL 1 heap=203988 ppm=0 capgain=0.50119 outgain=0.25119 localvol=100
+19.933 SERIAL dsp_us=8
+20.933 SERIAL in=1 out=1 adc=6144576 dac=6144576 peak=16,13 playpeak=0 in_ok=20192 in_fail=4 out_pkts=20168 out_bytes=3872256 out_drop=0 fifo=
+20.933 SERIAL 336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=
+20.933 SERIAL 1 heap=203988 ppm=0 capgain=0.50119 outgain=0.25119 localvol=100
+20.933 SERIAL dsp_us=9
+21.831 HOST Control true false 1 0.0 0
+21.933 SERIAL in=1 out=1 adc=6336576 dac=6336576 peak=9,11 playpeak=0 in_ok=21
+21.933 SERIAL 192 in_fail=4 out_pkts=21168 out_bytes=4064256 out_drop=0 fifo=3
+21.933 SERIAL 36 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1
+21.933 SERIAL heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100
+21.933 SERIAL dsp_us=8
+22.830 SERIAL [
+22.830 SERIAL W] USBAudioStreamBase.h : 71 - setVolume 0.501187 channel: 1
+22.831 HOST Control false false 1 -6.0 0
+22.933 SERIAL in=1 out=1 adc=6528576 dac=6528576 peak=10,11 playpeak=0 in_ok=2
+22.933 SERIAL 2192 in_fail=4 out_pkts=22168 out_bytes=4256256 out_drop=0 fifo=336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=
+22.933 SERIAL 1 heap=203988 ppm=0 capgain=1.00000 outgain=0.12589 localvol=100
+22.933 SERIAL dsp_us=8
+23.832 SERIAL [
+23.832 SERIAL W] USBAudioStreamBase.h : 71 - setVolume 1.000000 channel: 1
+23.834 HOST Control false false 1 0.0 0
+23.933 SERIAL in=1 out=1 adc=6720576 dac=6720576 peak=10,11 playpeak=0 in_ok=23192 in_fail=4 out_pkts=23168 out_bytes=4448256 out_drop=0 fifo=
+23.933 SERIAL 336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=
+23.933 SERIAL 1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100
+23.933 SERIAL dsp_us=8
+24.933 SERIAL in=1 out=1 adc=6912576 dac=6912576 peak=10,9 playpeak=0 in_ok=24192 in_fail=4 out_pkts=24168 out_bytes=4640256 out_drop=0 fifo=336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1
+24.934 SERIAL heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100 dsp_us=8
+25.933 SERIAL in=1 out=1 adc=7104576 dac=7104576 peak=11,12 playpeak=0 in_ok=25192 in_fail=4 out_pkts=25168 out_bytes=4832256 out_drop=0 fifo=
+25.933 SERIAL 336 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1 heap=203988 ppm=0 capgain=1.00000 outgain=0.25119 localvol=100
+25.933 SERIAL dsp_us=8
+26.862 HOST Captured 1250816 duration 26.058666666666667
+26.933 SERIAL in=0 out=0 adc=7296576 dac=7296576 peak=11,12 playpeak=0 in_ok=2
+26.933 SERIAL 6104 in_fail=5 out_pkts=26077 out_bytes=5006784 out_drop=0 fifo=
+26.933 SERIAL 0 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1
+26.933 SERIAL heap=203988 ppm=-2287 capgain=1.00000 outgain=0.25119 localvol=1
+26.933 SERIAL 00 dsp_us=8
+27.933 SERIAL in=0 out=0 adc=7488576 dac=7488576 peak=13,13 playpeak=0 in_ok=2
+27.933 SERIAL 6104 in_fail=5 out_pkts=26077 out_bytes=5006784 out_drop=0 fifo=0 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1 heap=203988 ppm=-3839 capgain=1.00000 outgain=0.25119 localvol=1
+27.933 SERIAL 00 dsp_us=8
+28.933 SERIAL in=0 out=0 adc=7680576 dac=7680576 peak=74,72 playpeak=0 in_ok=2
+28.933 SERIAL 6104 in_fail=5 out_pkts=26077 out_bytes=5006784 out_drop=0 fifo=
+28.933 SERIAL 0 under=0 adc_over=0 write_err=0 rxwords=77 txfloor=174 alloc=1
+28.933 SERIAL heap=203988 ppm=-3839 capgain=1.00000 outgain=0.25119 localvol=1
+28.933 SERIAL 00 dsp_us=8

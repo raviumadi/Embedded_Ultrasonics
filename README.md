@@ -1,193 +1,117 @@
-# Embedded Ultrasonics 
+# Embedded Ultrasonics
 
-##  Open Source Microcontroller-Based Systems for Studying Echolocating Bats and Other Vocally Active Animals
+**Open-source instruments for listening to, recording and studying animal sounds.**
 
-## **Associated Peer-reviewed Publications**
+This repository contains microcontroller firmware, hardware information and example recordings for bioacoustic fieldwork. The instruments support ultrasonic recording, heterodyne listening and acoustic playback, with different configurations for multichannel arrays, portable use and wireless triggering.
 
-Umadi, Ravi. ‘BATSY4-PRO: An Open-Source Multichannel Ultrasound Recorder for Field Bioacoustics’. *BMC Ecology and Evolution*, September 2026. https://doi.org/10.1186/s12862-026-02592-y.
+## Publications
 
-Umadi, Ravi. ‘ESPERDYNE: A Dual-Band Heterodyne Monitor and Ultrasound Recorder for Bioacoustic Field Surveys’. *Methods in Ecology and Evolution* 17, no. 3 (2026): 768–77. https://doi.org/10.1111/2041-210x.70241.
-
-## Overview
-
-This repository contains firmware and supporting material for a family of
-open-source ultrasonic recording and monitoring systems, including the system
-described in:
-
-Currently, it includes the following complementary systems:  
-
-1. **Batsy4-Pro** – a Teensy 4.1–based multichannel ultrasonic recorder designed for high-fidelity capture of echolocation calls at up to 192 kHz.  
-2. **Espertillio** – a heterodyning, recording & playback unit using an ESP32, capable of live monitoring, bat call playback, and SD card recording.  (Under further development)
-3. **Esperdyne** - A pocketable, real-time heterodyne bat-call listener and “tap-to-save” field recorder built on ESP32-S3.
-
-Together, these systems allow researchers to perform **field experiments** involving localisation, call analysis, and behavioural playback under natural foraging conditions.
-
-More projects will be added as the systems are developed and tested. Check back again.
-
-**See [Bat Reviewer](https://github.com/raviumadi/Bat-Reviewer.git) for a software tool for validating and sorting of field recordings from any of these devices, and to hear bat calls with heterodyne demodulation on the computer.**
+- **BATSY4-PRO:** Umadi, Ravi. ‘BATSY4-PRO: An Open-Source Multichannel Ultrasound Recorder for Field Bioacoustics’. *BMC Ecology and Evolution*, September 2026. [doi:10.1186/s12862-026-02592-y](https://doi.org/10.1186/s12862-026-02592-y).
+- **ESPERDYNE:** Umadi, Ravi. ‘ESPERDYNE: A Dual-Band Heterodyne Monitor and Ultrasound Recorder for Bioacoustic Field Surveys’. *Methods in Ecology and Evolution* 17, no. 3 (2026): 768–77. [doi:10.1111/2041-210x.70241](https://doi.org/10.1111/2041-210x.70241).
 
 <p align="center">
-  <img src="img/batsy4-pro.png" alt="Batsy4-Pro multichannel ultrasonic recorder" width="45%">
-  <img src="img/Field_Array.jpeg" alt="ESP32_HRP Device" width="45%">
+  <img src="img/batsy4-pro.png" alt="BATSY4-PRO multichannel recorder" width="45%">
+  <img src="img/esperdyne.jpg" alt="ESPERDYNE portable ultrasound listener and recorder" width="45%">
 </p>
 
----
+## Choose an instrument
 
-## Features
+| Project | Platform | Main uses | Documentation |
+|---|---|---|---|
+| **BATSY4-PRO** | Teensy 4.1 | Synchronised four-channel ultrasound recording and selectable headphone monitoring | [User guide](Batsy4-Pro/README.md) |
+| **ESPERDYNE** | ESP32-S3 | Portable dual-channel listening and recording; V1.2 adds USB audio | [Overview and firmware versions](Esperdyne/README.md) |
+| **Espertillio** | ESP32 | Single-channel heterodyne listening, WAV recording and synthetic FM/CF call playback | [User guide](Espertillio/README.md) |
+| **Remote Trigger** | Two ESP32 boards using ESP-NOW | Wireless TAP/HOLD recording triggers for BATSY4-PRO | [Setup guide](remote_trigger/README.md) |
 
-### Batsy4-Pro 
+### BATSY4-PRO
 
-- Current firmware: **version 1.1.0**.
-- Records **4 ultrasonic channels** at 192 kHz - extendable up to 8 analogue channels.
-- Uses a **5-second PSRAM ring buffer** for retrospective capture.
-- Automatically indexes WAV filenames from the SD card at startup.
-- Provides **tunable heterodyne monitoring** from 10–85 kHz and a direct **PT passthrough mode** for audible-frequency monitoring without frequency conversion.
-- Monitoring input is selectable from Channels 1–4 or **MX**, which sums all four inputs, without altering the four-channel recording.
-- Uses a redesigned 128 x 64 OLED interface with highlighted **CARRIER**, **CH**, and **VOLUME** controls selected sequentially using the rotary pushbutton.
-- Displays `PT` and `MX` when selected, the next recording number, the active filename during recording and saving, and the firmware version on the startup splash screen.
-- Designed for synchronised microphone array recordings.
-- *[OSHW] DE000165 | Certified open source hardware | oshwa.org](https://certification.oshwa.org/de000165.html)*
+BATSY4-PRO records four raw ultrasonic channels at **192 kHz, 16-bit PCM**. A five-second PSRAM ring buffer supports retrospective capture; TAP saves the recent buffer, while HOLD adds forward recording. Channel selection and listening effects affect monitoring rather than the four recorded channels.
+
+Firmware **V1.1.0** provides selectable monitoring from Channels 1–4 or their summed **MX** signal, tunable heterodyne monitoring from 10–85 kHz, and **PT** pass-through for audible sound. Its 128×64 OLED and rotary control provide carrier, channel and volume selection.
+
+- [Controls and wiring](Batsy4-Pro/README.md)
+- [Components and bill of materials](Batsy4-Pro/BOM.md)
+- [Source sketch](Batsy4-Pro/batsy4pro/batsy4pro.ino)
+- [Precompiled Teensy firmware and upload instructions](Batsy4-Pro/firmware/readme.md)
+- [Build information](Batsy4-Pro/firmware/BUILD_INFO.md)
+- [Example field recordings](Batsy4-Pro/field_recordings/)
+- **OSHWA certification:** [DE000165](https://certification.oshwa.org/de000165.html)
+
+### ESPERDYNE
+
+ESPERDYNE combines two ultrasonic microphone inputs, independent heterodyne tuning, headphone output, a 128×32 OLED and five-second buffered stereo WAV recording at **192 kHz, 16-bit PCM**.
+
+| Version | Features | Guide |
+|---|---|---|
+| **V1.1** | Original published instrument: mixed/stereo heterodyne listening and SD recording | [V1.1 user guide](Esperdyne/esperdyne-v1.1/README.md) |
+| **V1.2** | Adds mixed/stereo pass-through, live input meters and configurable USB microphone, speaker and full-duplex operation | [V1.2 user guide](Esperdyne/esperdyne-v1.2/README.md) |
+
+V1.2 offers **11 USB configurations**: stereo microphone, speaker and full duplex at 48/96 kHz; mono microphone, speaker and full duplex at 192 kHz; and stereo microphone or speaker at 192 kHz. All use 16-bit samples. USB playback has independent local volume control in 5% steps. Solid bars indicate microphone input and dotted bars indicate playback output.
+
+USB role and rate are chosen before flashing. The source defaults to normal startup: hold the rotary button during power-on/reset and release it at the prompt for USB. Set `ESPERDYNE_DEFAULT_USB=1` before flashing to start in USB instead; holding the knob then selects normal mode after release. See [startup configuration](Esperdyne/esperdyne-v1.2/README.md#choose-the-default-startup-mode). WM8782 hardware settings must match the capture rate; normal mode always uses 192 kHz. Stereo192 microphone mode has no native USB serial port and uses manual BOOT + RESET/EN or COM/UART for programming.
+
+Esperdyne can provide USB audio to [**Chirps**](https://chirps.biosonix.io/) on iPhone or iPad for live spectrograms, monitoring and recording. See [connecting Esperdyne to Chirps](Esperdyne/README.md#use-esperdyne-with-chirps-on-iphone-or-ipad) for input selection, sample-rate checks and output routing.
+
+- [Project overview and version comparison](Esperdyne/README.md)
+- [V1.2 test results and coverage](Esperdyne/esperdyne-v1.2/VALIDATION.md)
+- **OSHWA certification:** [DE000166](https://certification.oshwa.org/de000166.html)
+
+V1.1 is the firmware associated with the Esperdyne publication and is archived separately in Zenodo. Cite the relevant paper and identify the firmware version when reporting work with these instruments.
 
 ### Espertillio
 
-- **Heterodyne* real-time playback** for live bat monitoring.
-- **FM/CF synthetic call playback** for behavioural tests.
-- Records ultrasonic input to SD card as WAV files.
-- Switchable between FM and CF playback modes via a physical toggle.
-- Supports Doppler-shift simulation for moving targets with synthesised CF calls. (Experimental feature for future development)
-- Currently developed for a single channel use - if that's all you need. This version is much cheaper than Teensy-based hardware. 
-
-### **ESPERDYNE**
-
-ESPERDYNE is a **dual-channel heterodyne bat detector and recorder** built on the ESP32-S3 with onboard PSRAM and SD storage. It enables **real-time listening and immediate capture** of ultrasonic signals in the field with an intuitive, low-power design.
-
-- Live **dual-channel heterodyne monitoring** at **192 kHz sample rate**
-- Independent **tunable carrier frequency** per channel via rotary encoder (10–85 kHz range, 5 kHz steps)
-- **Stereo / Mix mode** toggle for flexible playback (true stereo or averaged mono)
-- **Tap-to-save recording** from a **5-second PSRAM ring buffer** to WAV on SD card (REC###.WAV)
-- **OLED UI (128×32)** displays carrier frequencies, volume, file index, and mode
-- **Rotary encoder** with push-switch to toggle between frequency and volume adjustment
-- **Dedicated buttons** for record, OLED toggle, channel 2 edit, and mix mode toggle
-- **Auto file indexing** on boot (no overwrite of existing recordings)
-- [OSHW] | DE000166 | Certified open source hardware |  [oshwa.org](https://certification.oshwa.org/de000166.html)
-
-This version supersedes the earlier proof-of-concept, integrating full **UI controls**, **PSRAM-backed ring buffer recording**, and **independent heterodyne channels** for scientific and educational use.
+Espertillio is a single-channel ESP32 instrument for heterodyne listening, **192 kHz mono WAV recording**, and playback of synthetic **frequency-modulated (FM)** or **constant-frequency (CF)** calls. It includes configurable playback controls and experimental Doppler resampling. See the [Espertillio guide](Espertillio/README.md) for its hardware, controls and configuration.
 
 ### Remote Trigger
 
-- Batsy4-Pro may be combined with an ESP-NOW-based remote trigger. This simple yet effective module frees hands during field recordings. The system may be set up and monitored from a distance, and recordings may be remotely triggered. 
-- You will need two ESP32 dev kits -- sender and receiver.
-- I use an audio jack Bluetooth Plugin (e.g., [Avantree Relay](https://www.amazon.de/Avantree-Relay-Bluetooth-Headphones-Transmitter-black/dp/B0C3QQ4X6F/ref=sxin_15_pa_sp_search_thematic_sspa?content-id=amzn1.sym.91b38798-02f3-442f-871f-2fb966e28e5d%3Aamzn1.sym.91b38798-02f3-442f-871f-2fb966e28e5d&cv_ct_cx=airplay%2Badapter&keywords=airplay%2Badapter&pd_rd_i=B0C3QQ4X6F&pd_rd_r=ba66b95e-9919-4db9-867f-b0ac644b336e&pd_rd_w=Vdtpp&pd_rd_wg=jNmjS&pf_rd_p=91b38798-02f3-442f-871f-2fb966e28e5d&pf_rd_r=NBZ4DFX5T756JACNQE20&qid=1755449145&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&sr=1-5-6e6ea531-5af4-4866-af75-1ef299d1c279-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9zZWFyY2hfdGhlbWF0aWM&th=1)) to hear the heterodyned audio over Bluetooth headphones. This allows me to not be close to the setup and still be able to perform recordings. The BT addition has a perceptible delay, about 100ms or so, but immaterial for recording experiments.
+The remote-trigger system uses an ESP32 sender and receiver communicating over **ESP-NOW**. The receiver supplies trigger pulses to BATSY4-PRO's TAP/HOLD recording inputs, allowing recordings to be triggered away from the recorder. Follow the [remote-trigger wiring and setup guide](remote_trigger/README.md); it uses separate firmware for the sender and receiver.
 
----
+## Getting started
 
-## Hardware Requirements
+1. **Clone the repository:**
 
-### Batsy4-Pro
-
-- Teensy 4.1 microcontroller.
-- Multiple ultrasonic microphones (e.g., Knowles MEMS series).
-- SD card (high-speed, Class 10 recommended).
-- APS6404L-3SQR PSRAM - 8MB (or equivalent)
-- PCM5102A or similar DAC
-- WM8782 I2S ADC
-- Toggle buttons, rotary encoders etc (See code and BOM)
-
-### Espertillio/Esperdyne
-
-- ESP32 development board with I2S microphone and DAC output (e.g., PCM5102A).
-- SD card breakout module.
-- Buttons for playback and record control, and a mode toggle switch.
-- Speaker or amplifier for output.
-- Use the same ADC and Mics as above.
-
----
-
-## Installation & Usage
-
-1. **Clone this repository**:
-
-   ```bash
-   git clone git@github.com:raviumadi/Embedded_Ultrasonics.git
+   ```sh
+   git clone https://github.com/raviumadi/Embedded_Ultrasonics.git
    ```
 
-2. **Open each `.ino` file** in Arduino IDE.
+2. **Choose a project and firmware version.** Read that project's hardware, pin assignments and dependency requirements before connecting the components.
+3. **Install the appropriate tools.** BATSY4-PRO uses the Teensy toolchain; the ESP32 instruments use Arduino ESP32 board support. Select the versions and settings specified by the project guide. Esperdyne V1.2 requires its supplied patched AudioTools library.
+4. **Build or select the firmware.** Open the matching Arduino sketch, use the documented command-line tools, or follow the precompiled Teensy upload guide. Keep each `.ino` filename matched to its containing sketch folder.
+5. **Check the recording setup.** Confirm power, microphone/ADC settings, storage and headphone output. Make a short recording and inspect its format and signal before field use.
 
-3. **Install dependencies**:
+## Recordings and USB audio
 
-   - For Teensy: [Teensyduino](https://www.pjrc.com/teensy/td_download.html)
-   - For ESP32: Install `esp32` board support via Arduino Board Manager.
+| Instrument or mode | Audio format | Storage or destination |
+|---|---|---|
+| BATSY4-PRO | Four-channel, 192 kHz, 16-bit PCM WAV | SD card |
+| Esperdyne standalone, V1.1/V1.2 | Stereo, 192 kHz, 16-bit PCM WAV; five-second buffered clips | microSD card |
+| Espertillio | Mono, 192 kHz, 16-bit PCM WAV | microSD card |
+| Esperdyne V1.2 USB | Selected 48/96/192 kHz, mono/stereo profile, 16-bit samples | USB host; recording is controlled by the host application |
 
-4. **Compile and upload** the appropriate firmware to your device.
+Esperdyne and Espertillio use `REC###.WAV` filenames; BATSY4-PRO example recordings use `BAT###.WAV`. Listening effects do not intentionally replace the raw input in the standalone recordings. Consult each guide for buffer behaviour and pauses during SD writes. USB channel layout and the host application's recording-channel selection are separate settings.
 
-5. **Connect hardware** according to the pin definitions in each `.ino` file.
+## Related software and resources
 
-6. **Run field tests** as described in the manuscript.
+- [Zenodo V1.2 archive](https://doi.org/10.5281/zenodo.24649023) — the archived Esperdyne V1.2 firmware release.
 
----
+- [**Esperdyne V1.2: USB functionality and practical applications**](https://biosonix.io/Esperdyne-V1-2-USB/) — a practical guide to USB setup, recording and playback experiments, microphone adaptations, Chirps and Spectra, with an operating manual and example recording.
 
-## Data Format
+- [**Spectra**](https://spectra.biosonix.io/) — a browser-based tool for browsing bioacoustic recordings, visualising spectrograms and spectra, and listening with normal or heterodyne playback.
+- [**Chirps for iPhone and iPad**](https://chirps.biosonix.io/) — live spectrograms, waveforms, monitoring and WAV recording with compatible USB audio devices.
+- [**Bat Reviewer**](https://github.com/raviumadi/Bat-Reviewer) — review and sort field recordings, with heterodyne listening on a computer.
+- [Teensy 4.1](https://www.pjrc.com/store/teensy41.html), [Teensyduino](https://www.pjrc.com/teensy/td_download.html) and [Teensy Audio Library](https://www.pjrc.com/teensy/td_libs_Audio.html).
+- [WM8782 ADC datasheet](https://statics.cirrus.com/pubs/proDatasheet/WM8782_v4.8.pdf).
+- [ESP32 I2S documentation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2s.html).
+- [Arduino IDE](https://www.arduino.cc/en/software/).
 
-- All recordings are saved as **16-bit PCM WAV**.
-- Filenames are automatically generated in the format:  
-  - `REC###.WAV` for ESP32 recordings.
-  - `BAT###.WAV` for Batsy4-Pro recordings.
-- Sampling rate: **192,000 Hz** (configurable in code).
+## Author and licences
 
----
+Developed by **Ravi Umadi**. See [LICENSE.md](LICENSE.md) and the licence file within each project/version for the applicable hardware, software and documentation terms. Third-party libraries retain their own licences and attribution.
 
-## Related Resources
+The code is provided “as is”, without warranty. Field use involving wildlife should follow applicable regulations and ethical guidance. For enquiries about commercial development, contact the author through [BioSonix](https://biosonix.io/).
 
-- [Teensy 4.1 Documentation](https://www.pjrc.com/store/teensy41.html)
-- [i.MX RT1060 Processor Reference Manual R3](https://www.nxp.com/webapp/Download?colCode=IMXRT1060RM)
-- [Teensy Audio Library](http://www.pjrc.com/teensy/td_libs_Audio.html)
-- [WM8782 - 24-bit 192 kHz Stereo ADC Datasheet](https://statics.cirrus.com/pubs/proDatasheet/WM8782_v4.8.pdf) 
-- [PCM510xA 2.1 VRMS, 112/106/100 dB Audio Stereo DAC with PLL and 32-bit, 384 kHz PCM Interface](https://www.ti.com/lit/ds/symlink/pcm5100a-q1.pdf?ts=1754321963376)
-- [SPU0410LR5H-QB MEMS Microphones](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/384/SPU0410LR5H-QB_RevH_3-27-13.pdf)
-- [Inter-IC Sound (I2S) ESP32 Documentation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2s.html)
-- [Arduino IDE](https://www.arduino.cc/en/software/)
+## Support this work
 
-## License
+These instruments and their documentation are developed as part of independent open-science work. If they are useful for your research, teaching or fieldwork, you can support continued development.
 
-This documentation is licensed under the **Creative Commons Attribution–NonCommercial 4.0 International (CC BY-NC 4.0)**.  
-See the `LICENSE` file for details.
-
----
-
-## Disclaimer
-
-The code in this repository is provided **"as is"**, without warranty of any kind.  
-It is intended for **research and educational purposes only**.  
-Use in environments involving wildlife should comply with local regulations and ethical guidelines.
-
-## Commercial Development 
-
-Please contact the author via https://biosonix.io if you are interested in developing commercial versions of the systems described here. 
-
-
-
-<hr>
-<h2>☕ Support my open science projects</h2>
-<p>
-This project is developed and maintained independently as part of my open research work.
-If you find it useful and would like to support continued development, documentation,
-and free public releases, consider buying me a coffee.
-</p>
-<p>
-<a href="https://buymeacoffee.com/raviumadi"
-   target="_blank"
-   style="
-     display: inline-block;
-     padding: 10px 16px;
-     background-color: #FFDD00;
-     color: #000;
-     font-weight: 600;
-     border-radius: 6px;
-     text-decoration: none;
-     border: 1px solid #e6c800;
-   ">
-  ☕ Buy me a coffee
-</a>
-</p>
-
-<p><em>All tools remain free for academic and research use.</em></p>
+[☕ Buy me a coffee](https://buymeacoffee.com/raviumadi)

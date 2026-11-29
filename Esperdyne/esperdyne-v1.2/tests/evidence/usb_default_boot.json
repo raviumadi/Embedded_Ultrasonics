@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-29",
+  "build": "mono192 duplex; ESPERDYNE_DEFAULT_USB=1",
+  "firmware_sha256": "fc5fd677a521694959ee4612d25da7b473b51484cea7cbb8d1a595d7d08a03ba",
+  "upload": "all written sections verified",
+  "host_enumeration": {
+    "name": "Esperdyne Duplex 192k",
+    "sample_rate_hz": 192000,
+    "input_channels": 1,
+    "output_channels": 1
+  },
+  "operator_checks": {
+    "released_knob_reset": "direct USB startup confirmed",
+    "held_knob_reset": "normal-mode release prompt, waits while held, starts normal mode after release confirmed",
+    "heterodyne_audio": "operator confirmed working"
+  },
+  "usb_audio_capture_playback": "not repeated for this revision"
+}

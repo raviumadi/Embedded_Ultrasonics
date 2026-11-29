@@ -1,0 +1,88 @@
+{
+  "captured_duration_s": 0,
+  "captured_frames": 0,
+  "control_events": [
+    {
+      "kind": "mute",
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "kind": "volume",
+      "status": 0,
+      "time_s": 0,
+      "value": -12
+    },
+    {
+      "kind": "mute",
+      "status": 0,
+      "time_s": 10.215541005134583,
+      "value": 1
+    },
+    {
+      "kind": "mute",
+      "status": 0,
+      "time_s": 10.821160078048706,
+      "value": 0
+    },
+    {
+      "kind": "volume",
+      "status": 0,
+      "time_s": 11.303902983665466,
+      "value": -6
+    },
+    {
+      "kind": "volume",
+      "status": 0,
+      "time_s": 12.014056086540222,
+      "value": -12
+    }
+  ],
+  "device": "Esperdyne Speaker 192k Stereo",
+  "input_channels": 0,
+  "output_channels": 2,
+  "output_queued_frames": 2696640,
+  "role": "speaker",
+  "sample_rate": 192000,
+  "start_status": 0,
+  "observed_counters": {
+    "adc": [
+      0
+    ],
+    "dac": [
+      13307136,
+      14076672,
+      14846208,
+      15614208,
+      16384512,
+      17152512,
+      17920512,
+      18688512,
+      19456512,
+      20224512,
+      20993280,
+      21761280,
+      22529280,
+      23297280
+    ],
+    "out_drop": [
+      0
+    ],
+    "under": [
+      0
+    ],
+    "adc_over": [
+      0
+    ],
+    "write_err": [
+      0
+    ],
+    "localvol": [
+      95,
+      100
+    ]
+  },
+  "image_sha256": "c49d2f0fc2708a6ea09581cc727e8f6c0428e52a985312d9e092f59b298426b4",
+  "headphone_left_right_and_volume_user_confirmed": true
+}

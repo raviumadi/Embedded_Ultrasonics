@@ -1,0 +1,51 @@
+{
+  "captured_duration_s": 0,
+  "captured_frames": 0,
+  "control_events": [
+    {
+      "kind": "mute",
+      "status": 0,
+      "time_s": 0,
+      "value": 0
+    },
+    {
+      "kind": "volume",
+      "status": 0,
+      "time_s": 0,
+      "value": -12
+    },
+    {
+      "kind": "mute",
+      "status": 0,
+      "time_s": 10.218325972557068,
+      "value": 1
+    },
+    {
+      "kind": "mute",
+      "status": 0,
+      "time_s": 10.820891976356506,
+      "value": 0
+    },
+    {
+      "kind": "volume",
+      "status": 0,
+      "time_s": 11.305384993553162,
+      "value": -6
+    },
+    {
+      "kind": "volume",
+      "status": 0,
+      "time_s": 12.01354193687439,
+      "value": -12
+    }
+  ],
+  "device": "Esperdyne Speaker 192k",
+  "input_channels": 0,
+  "output_channels": 1,
+  "output_queued_frames": 2703360,
+  "role": "speaker",
+  "sample_rate": 192000,
+  "start_status": 0,
+  "headphone_playback_confirmed": true,
+  "rotary_loudness_and_bar_confirmed": true
+}
